@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VerdictPay - AI-judged escrow on GenLayer</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">⚖</span>
+      <div>
+        <h1>VerdictPay</h1>
+        <p class="tag">Freelance escrow where GenLayer validators decide if the work meets the brief.</p>
+      </div>
+    </div>
+    <div class="conn">
+      <label>Network
+        <select id="network">
+          <option value="studionet">Studio (hosted)</option>
+          <option value="localnet">Localnet</option>
+          <option value="testnetBradbury">Testnet Bradbury</option>
+        </select>
+      </label>
+      <label>Contract
+        <input id="contract" placeholder="0x… VerdictPay address" spellcheck="false" />
+      </label>
+      <div class="acct">
+        <button id="useBurner" class="ghost">Demo account</button>
+        <button id="useWallet" class="ghost">Browser wallet</button>
+        <button id="faucet" class="ghost" hidden>Get test GEN</button>
+        <code id="me">not connected</code>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1 · Post a job</h2>
+      <form id="createForm" class="grid">
+        <label class="wide">Title <input name="title" maxlength="120" required placeholder="Landing page for Chai Co" /></label>
+        <label class="wide">Freelancer address <input name="freelancer" required placeholder="0x…" spellcheck="false" /></label>
+        <label class="wide">Acceptance criteria <small>(one per line, up to 8; be specific and checkable)</small>
+          <textarea name="criteria" rows="4" required placeholder="Has a hero section with the product name 'Chai Co'&#10;Includes a contact form with name, email and message&#10;Mentions free delivery in Bengaluru"></textarea>
+        </label>
+        <label>Escrow (GEN) <input name="amount" type="number" min="0" step="any" required value="1" /></label>
+        <label>Deadline (days) <input name="days" type="number" min="1" max="180" required value="7" /></label>
+        <button class="primary wide" type="submit">Lock funds &amp; post job</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>2 · My jobs</h2>
+        <button id="refresh" class="ghost">Refresh</button>
+      </div>
+      <div id="jobs" class="jobs"><p class="muted">Connect an account and set the contract address.</p></div>
+    </section>
+
+    <section class="card">
+      <h2>Activity</h2>
+      <ol id="log" class="log"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>The verdict is reached by GenLayer's Optimistic Democracy: a leader judges the deliverable,
+      validators independently re-judge it, and funds move only if they agree on every criterion.
+      Demo accounts are for test networks only.</p>
+  </footer>
+
+  <template id="jobTpl">
+    <article class="job">
+      <div class="row">
+        <h3 class="title"></h3>
+        <span class="badge"></span>
+      </div>
+      <p class="meta"></p>
+      <ul class="criteria"></ul>
+      <p class="summary"></p>
+      <div class="actions"></div>
+    </article>
+  </template>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

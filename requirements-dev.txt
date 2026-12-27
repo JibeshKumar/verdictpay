@@ -1,0 +1,5 @@
+# Pinned: genlayer-test 0.30.x targets the newer GenVM SDK layout and cannot
+# load contracts that declare py-genlayer:1jb45aa8... (the hash used by the
+# GenLayer docs and boilerplate). 0.29.2 loads them correctly.
+genlayer-test==0.29.2
+pytest>=8
