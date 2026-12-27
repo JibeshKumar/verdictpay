@@ -2,6 +2,9 @@
 
 **Freelance escrow where GenLayer validators decide whether the work meets the brief.**
 
+**Live demo:** https://jibeshkumar.github.io/verdictpay/ (hosted GenLayer Studio:
+click *Demo account*, then *Get test GEN*, and post a job)
+
 A client locks GEN against a short list of written acceptance criteria. The
 freelancer delivers and submits a public link. Either party asks the network
 for a verdict: the leader reads the deliverable and judges every criterion, and
